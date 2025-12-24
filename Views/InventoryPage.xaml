@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:POSSystem.ViewModels"
+             x:Class="POSSystem.Views.InventoryPage"
+             Title="Gestión de Inventario">
+
+    <ContentPage.BindingContext>
+        <viewmodels:InventoryViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid ColumnDefinitions="2*,*" ColumnSpacing="10" Padding="10">
+        
+        <!-- Left side - Products list -->
+        <VerticalStackLayout Grid.Column="0" Spacing="10">
+            
+            <Frame BackgroundColor="#16213e" CornerRadius="10" Padding="15">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Lista de Productos" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                    <Button Grid.Column="1" Text="+ Nuevo Producto" 
+                            Command="{Binding AddProductCommand}"
+                            BackgroundColor="#00b894" TextColor="White"/>
+                </Grid>
+            </Frame>
+
+            <!-- Products table -->
+            <Frame BackgroundColor="#16213e" CornerRadius="10" Padding="10" VerticalOptions="FillAndExpand">
+                <CollectionView ItemsSource="{Binding Products}" 
+                              SelectedItem="{Binding SelectedProduct}"
+                              SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="#0f3460" CornerRadius="8" Padding="15" Margin="0,5">
+                                <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="White" FontSize="14"/>
+                                        <Label Text="{Binding SKU}" FontSize="12" TextColor="#a0a0a0"/>
+                                        <Label Text="{Binding Category}" FontSize="11" TextColor="#6c757d"/>
+                                    </VerticalStackLayout>
+                                    
+                                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                                        <Label Text="Costo" FontSize="10" TextColor="#a0a0a0" HorizontalOptions="Center"/>
+                                        <Label Text="{Binding Cost, StringFormat='${0:F2}'}" 
+                                               FontSize="12" TextColor="White" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                    
+                                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                                        <Label Text="Precio" FontSize="10" TextColor="#a0a0a0" HorizontalOptions="Center"/>
+                                        <Label Text="{Binding Price, StringFormat='${0:F2}'}" 
+                                               FontSize="12" FontAttributes="Bold" TextColor="#e94560" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                    
+                                    <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                                        <Label Text="Stock" FontSize="10" TextColor="#a0a0a0" HorizontalOptions="Center"/>
+                                        <Label Text="{Binding Stock}" 
+                                               FontSize="14" FontAttributes="Bold" TextColor="#00b894" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                    
+                                    <VerticalStackLayout Grid.Column="4" Spacing="5">
+                                        <Button Text="✏️" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:InventoryViewModel}}, Path=EditProductCommand}"
+                                                BackgroundColor="#3498db" TextColor="White" FontSize="12" Padding="8"/>
+                                        <Button Text="📊" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:InventoryViewModel}}, Path=AdjustStockCommand}"
+                                                BackgroundColor="#9b59b6" TextColor="White" FontSize="12" Padding="8"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+            <!-- Low stock alert -->
+            <Frame BackgroundColor="#e74c3c" CornerRadius="10" Padding="15" IsVisible="{Binding LowStockProducts.Count}">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="⚠️ Productos con Stock Bajo" FontSize="14" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="{Binding LowStockProducts.Count, StringFormat='{0} productos necesitan reabastecimiento'}" 
+                           FontSize="12" TextColor="White"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+
+        <!-- Right side - Product form -->
+        <VerticalStackLayout Grid.Column="1" Spacing="10" IsVisible="{Binding IsEditing}">
+            
+            <Frame BackgroundColor="#16213e" CornerRadius="10" Padding="15">
+                <Label Text="Editar Producto" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+            </Frame>
+
+            <ScrollView VerticalOptions="FillAndExpand">
+                <VerticalStackLayout Spacing="10" Padding="5">
+                    
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="SKU" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.SKU}" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Nombre" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.Name}" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Descripción" TextColor="#a0a0a0" FontSize="12"/>
+                            <Editor Text="{Binding SelectedProduct.Description}" TextColor="White" BackgroundColor="#0f3460" HeightRequest="60"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Código de Barras" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.Barcode}" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Categoría" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.Category}" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Costo" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.Cost}" Keyboard="Numeric" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Precio de Venta" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.Price}" Keyboard="Numeric" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Stock Inicial" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.Stock}" Keyboard="Numeric" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Stock Mínimo" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.MinStock}" Keyboard="Numeric" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame BackgroundColor="#16213e" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Unidad" TextColor="#a0a0a0" FontSize="12"/>
+                            <Entry Text="{Binding SelectedProduct.Unit}" TextColor="White" BackgroundColor="#0f3460"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                        <Button Grid.Column="0" Text="Guardar" 
+                                Command="{Binding SaveProductCommand}"
+                                BackgroundColor="#00b894" TextColor="White"/>
+                        <Button Grid.Column="1" Text="Cancelar" 
+                                Command="{Binding CancelEditCommand}"
+                                BackgroundColor="#e74c3c" TextColor="White"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

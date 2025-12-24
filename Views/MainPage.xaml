@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:POSSystem.ViewModels"
+             x:Class="POSSystem.Views.MainPage"
+             Title="Dashboard">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Welcome header -->
+            <Frame BackgroundColor="#16213e" CornerRadius="10" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding WelcomeMessage}" FontSize="24" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="{Binding Title}" FontSize="16" TextColor="#a0a0a0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Quick access menu -->
+            <Label Text="Acceso Rápido" FontSize="20" FontAttributes="Bold" Margin="0,10,0,0"/>
+
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="15" RowSpacing="15">
+                
+                <!-- POS -->
+                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="#e94560" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanSell}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToPOSCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="💰" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Punto de Venta" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Inventory -->
+                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="#0f3460" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanManageInventory}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToInventoryCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="📦" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Inventario" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Customers -->
+                <Frame Grid.Row="0" Grid.Column="2" BackgroundColor="#533483" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanManageCustomers}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToCustomersCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="👥" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Clientes" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Suppliers -->
+                <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="#218c74" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanManageSuppliers}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToSuppliersCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="🏭" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Proveedores" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Orders -->
+                <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="#b33939" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanManageOrders}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToOrdersCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="📋" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Pedidos" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Credits -->
+                <Frame Grid.Row="1" Grid.Column="2" BackgroundColor="#cd6133" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanManageCredits}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToCreditsCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="💳" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Créditos" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Payroll -->
+                <Frame Grid.Row="2" Grid.Column="0" BackgroundColor="#6c5ce7" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanManagePayroll}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToPayrollCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="💵" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Nómina" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Reports -->
+                <Frame Grid.Row="2" Grid.Column="1" BackgroundColor="#00b894" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanViewReports}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToReportsCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="📊" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Reportes" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Settings -->
+                <Frame Grid.Row="2" Grid.Column="2" BackgroundColor="#636e72" CornerRadius="15" Padding="20" 
+                       IsVisible="{Binding CanManageSettings}" HasShadow="True">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToSettingsCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="⚙️" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Configuración" FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <!-- Logout button -->
+            <Button Text="Cerrar Sesión" 
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="#e74c3c"
+                    TextColor="White"
+                    CornerRadius="8"
+                    Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
